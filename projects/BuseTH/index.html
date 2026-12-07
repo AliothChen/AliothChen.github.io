@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="BuseTH learns temporal hierarchies for action segmentation in 4D point cloud videos. Explore an annotated HOI4D sequence, the method, and benchmark results.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BuseTH · Learning Busemann Temporal Hierarchies">
+  <meta property="og:description" content="Action segmentation in 4D point cloud videos. AAAI 2027.">
+  <meta property="og:image" content="https://aliothchen.github.io/projects/BuseTH/assets/teaser.webp">
+  <meta property="og:url" content="https://aliothchen.github.io/projects/BuseTH/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="BuseTH: Learning Busemann Temporal Hierarchies for Action Segmentation in 4D Point Cloud Videos">
+  <meta name="citation_author" content="Chen, Yuheng">
+  <meta name="citation_author" content="Zhou, Qianyu">
+  <meta name="citation_author" content="Yang, Hao">
+  <meta name="citation_author" content="Lu, Xuequan">
+  <meta name="citation_author" content="Ma, Lizhuang">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+  <link rel="canonical" href="https://aliothchen.github.io/projects/BuseTH/">
+  <title>BuseTH · Action Segmentation in 4D Point Cloud Videos</title>
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#paper">Skip to paper</a>
+<header class="sitebar">
+  <div class="wrap bar-inner">
+    <a class="identity" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Yuheng Chen</a>
+    <span class="bar-divider" aria-hidden="true">/</span><a class="breadcrumb" href="#paper">BuseTH</a>
+    <nav aria-label="Project navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a class="nav-code" href="https://github.com/AliothChen/BuseTH">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="paper">
+  <section class="hero wrap" aria-labelledby="paper-title">
+    <div class="hero-copy">
+      <div class="venue"><span class="venue-dot" aria-hidden="true"></span>AAAI 2027</div>
+      <h1 id="paper-title"><span class="wordmark">Buse<em>TH</em></span><span class="sr-only">: </span><span class="paper-subtitle">Learning Busemann Temporal Hierarchies for Action Segmentation in 4D Point Cloud Videos</span></h1>
+      <p class="authors"><a href="/">Yuheng Chen</a><sup>1</sup>, <span>Qianyu Zhou<sup>2,†</sup></span>, <span>Hao Yang<sup>1</sup></span>, <span>Xuequan Lu<sup>3</sup></span>, <span>Lizhuang Ma<sup>1,†</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> Shanghai Jiao Tong University</span><span><sup>2</sup> The University of Tokyo</span><span><sup>3</sup> The University of Western Australia</span></p>
+      <p class="author-note">† Corresponding authors</p>
+      <div class="hero-actions"><a class="primary-button" href="https://github.com/AliothChen/BuseTH"><span class="github-icon" aria-hidden="true">&#xf09b;</span> Code on GitHub <span aria-hidden="true">↗</span></a><a class="text-button" href="#method">Explore the method <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="viewer" aria-label="Annotated HOI4D desk-lamp point cloud sequence">
+      <div class="viewer-stage">
+        <div class="plate-top"><span class="source"><i aria-hidden="true"></i>HOI4D</span><span>SEQ / 001057</span></div>
+        <div class="point-field">
+          <div class="ground" aria-hidden="true"></div>
+          <img id="poster" class="cloud" src="assets/hero-poster.webp" width="320" height="192" alt="Frame 46. Pink hand points open a blue desk lamp." fetchpriority="high">
+          <canvas id="cloud-canvas" class="cloud" width="320" height="192" aria-label="Annotated hand and desk-lamp point cloud" hidden></canvas>
+        </div>
+        <div class="stage-footer"><div><span class="plate-label">Annotated action</span><strong id="action">Open</strong></div><span class="legend"><i class="hand"></i>Hand <i class="object"></i>Desk lamp</span></div>
+      </div>
+      <figcaption class="transport"><div class="readout"><span>Point cloud sequence</span><span class="frame-count">Frame <b id="frame-number">046</b> / 150</span></div>
+        <div class="player" hidden><button id="play" aria-label="Play sequence" type="button"><span class="play-icon" aria-hidden="true"></span></button><input id="scrubber" type="range" min="1" max="150" value="46" aria-label="Explore HOI4D sequence by frame" aria-valuetext="Frame 46 of 150, Open"></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section soft" id="overview" aria-labelledby="overview-title"><div class="wrap overview-grid">
+    <div class="overview-text"><p class="eyebrow">Overview</p><h2 id="overview-title">A hierarchy from video to frame</h2>
+      <p>An action video has structure at three scales. The full sequence contains action segments, and each segment unfolds through an ordered set of frames.</p>
+      <p>BuseTH assigns an action label to each point-cloud frame while learning both the identity of a segment and how far the action has progressed. It encodes points in Euclidean space and models the temporal hierarchy in Lorentz space.</p>
+    </div>
+    <figure class="overview-figure"><a href="assets/teaser.webp" aria-label="Open the full-size temporal hierarchy figure"><img src="assets/teaser.webp" width="1680" height="1362" alt="Video, action segments and individual frames form a hierarchy. The lower panels compare Euclidean and hyperbolic representations." loading="lazy"></a></figure>
+  </div></section>
+
+  <section class="section wrap" id="method" aria-labelledby="method-title">
+    <p class="eyebrow">Method</p><div class="section-heading"><h2 id="method-title">How BuseTH works</h2><a class="figure-link" href="assets/method.webp">Full-size figure <span aria-hidden="true">↗</span></a></div>
+    <figure class="wide-figure"><a href="assets/method.webp" aria-label="Open the full-size BuseTH architecture"><img src="assets/method.webp" width="2400" height="993" alt="BuseTH architecture showing point aggregation, a bidirectional Lorentz scan, and the training-only hierarchy objectives." loading="lazy"></a><figcaption>The dashed box marks training-only supervision. At inference, BuseTH predicts actions directly from the point-cloud sequence.</figcaption></figure>
+    <div class="stages">
+      <article><h3>Point aggregation <small>ACCA</small></h3><p>Each frame keeps its strongest point responses and draws complementary evidence from points that respond almost as strongly.</p></article>
+      <article><h3>Temporal scan <small>RLSS</small></h3><p>A bidirectional scan in Lorentz space uses predicted boundaries to limit cross-segment history. Segment-normalized time controls decay within each action.</p></article>
+      <article><h3>Action hierarchy <small>SRBH</small></h3><p>Class-specific directions encode action identity. A segment-relative Busemann coordinate tracks progression from the start of each segment.</p></article>
+    </div>
+  </section>
+
+  <section class="section soft" id="results" aria-labelledby="results-title"><div class="wrap">
+    <p class="eyebrow">Results</p><h2 id="results-title">Action segmentation benchmarks</h2><p class="section-intro">BuseTH leads the evaluated methods on all five metrics across the three datasets in Table 1.</p>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="BuseTH benchmark scores">
+    <table><caption class="sr-only">BuseTH results from Table 1. All metrics are percentages; higher is better.</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Accuracy</th><th scope="col">Edit</th><th scope="col">F1@10</th><th scope="col">F1@25</th><th scope="col">F1@50</th></tr></thead>
+    <tbody><tr><th scope="row">HOI4D</th><td>87.63</td><td>93.58</td><td>93.89</td><td>92.51</td><td>88.96</td></tr><tr><th scope="row">IKEA ASM</th><td>65.76</td><td>71.03</td><td>72.17</td><td>68.36</td><td>59.51</td></tr><tr><th scope="row">IKEA Ego 3D</th><td>66.53</td><td>68.97</td><td>67.72</td><td>62.57</td><td>53.19</td></tr></tbody></table></div>
+    <p class="table-note">Higher is better. Segmental F1 uses temporal overlap thresholds of 10%, 25%, and 50%. IKEA Ego 3D uses the paper’s full-sequence protocol.</p>
+    <div class="evidence"><figure><a href="assets/embedding.webp" aria-label="Open the full-size UMAP comparison"><img src="assets/embedding.webp" width="1520" height="855" alt="UMAP projections of HOI4D frame embeddings from UST-SSM and BuseTH." loading="lazy"></a><figcaption><strong>Frame embeddings</strong>UMAP projections on HOI4D show how frame features cluster by action.</figcaption></figure>
+    <figure><a href="assets/activation.webp" aria-label="Open the full-size activation comparison"><img src="assets/activation.webp" width="1520" height="651" alt="Two HOI4D examples compare the input points, max-pooling responses and ACCA responses." loading="lazy"></a><figcaption><strong>Point evidence</strong>Channel activation maps show where max pooling and ACCA draw evidence from a hand–object interaction.</figcaption></figure></div>
+  </div></section>
+</main>
+<footer class="wrap site-footer"><span>BuseTH <i>/</i> AAAI 2027</span><div><a href="/">Author homepage ↗</a><a href="https://github.com/AliothChen/BuseTH">GitHub ↗</a></div></footer>
+</body>
+</html>

@@ -31,6 +31,25 @@ His research interests include Video Generation, World Model and Embodied AI.
 
 # 📝 Publications
 
+<h2 class="publication-year-heading">2027</h2>
+
+<div class="publication-list">
+  <article class="publication-item has-thumb">
+    <figure class="publication-thumb">
+      <img src="/projects/BuseTH/assets/teaser.webp" alt="BuseTH overview for action segmentation in 4D point cloud videos" loading="lazy">
+    </figure>
+    <div class="publication-content">
+      <p class="publication-title-line">BuseTH: Learning Busemann Temporal Hierarchies for Action Segmentation in 4D Point Cloud Videos</p>
+      <p class="publication-authors-line"><strong>Yuheng Chen</strong>, Qianyu Zhou, Hao Yang, Xuequan Lu, Lizhuang Ma</p>
+      <p class="publication-venue-line">AAAI 2027</p>
+      <div class="publication-links-row">
+        <a class="publication-link" href="/projects/BuseTH/">Page</a>
+        <a class="publication-link" href="https://github.com/AliothChen/BuseTH" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+  </article>
+</div>
+
 <h2 class="publication-year-heading">2026</h2>
 
 <div class="publication-list">
