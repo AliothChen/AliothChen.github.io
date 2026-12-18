@@ -59,9 +59,9 @@
   </section>
 
   <section class="section soft" id="overview" aria-labelledby="overview-title"><div class="wrap overview-grid">
-    <div class="overview-text"><p class="eyebrow">Overview</p><h2 id="overview-title">A hierarchy from video to frame</h2>
-      <p>An action video has structure at three scales. The full sequence contains action segments, and each segment unfolds through an ordered set of frames.</p>
-      <p>BuseTH assigns an action label to each point-cloud frame while learning both the identity of a segment and how far the action has progressed. It encodes points in Euclidean space and models the temporal hierarchy in Lorentz space.</p>
+    <div class="overview-text"><p class="eyebrow">Overview</p><h2 id="overview-title">How an interaction unfolds</h2>
+      <p>In the HOI4D sequence above, a person reaches for a desk lamp, grasps it, picks it up, and unfolds it. Recognizing each step and finding the transitions between them is a central problem in embodied perception.</p>
+      <p>BuseTH labels each frame of a 4D point cloud video and models how far each action has progressed. It captures this temporal hierarchy in Lorentz space. We evaluate it on everyday hand–object interactions and furniture assembly, including first-person recordings from IKEA Ego 3D.</p>
     </div>
     <figure class="overview-figure"><a href="assets/teaser.webp" aria-label="Open the full-size temporal hierarchy figure"><img src="assets/teaser.webp" width="1680" height="1362" alt="Video, action segments and individual frames form a hierarchy. The lower panels compare Euclidean and hyperbolic representations." loading="lazy"></a></figure>
   </div></section>

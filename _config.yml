@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Yuheng Chen"
-description              : "First-year Ph.D. student at Shanghai Jiao Tong University"
+description              : "Ph.D. student at Shanghai Jiao Tong University working on video generation, world models, and embodied agents"
 repository               : "AliothChen/AliothChen.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -81,6 +81,7 @@ exclude:
   - LICENSE
   - README
   - Rakefile
+  - run_server.sh
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
