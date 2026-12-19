@@ -107,7 +107,7 @@ His research interests include video generation, world models, and embodied agen
     <div class="publication-content">
       <p class="publication-title-line">Quantum Circuit Synthesis and Compilation Optimization: Overview and Prospects</p>
       <p class="publication-authors-line">Yan Ge, Wu Wenjie, <strong>Chen Yuheng</strong>, Pan Kaisen, Lu Xudong, Zhou Zixiang, Wang Yuhan, Wang Ruocheng, Yan Junchi</p>
-      <p class="publication-venue-line">2024</p>
+      <p class="publication-venue-line">TPAMI 2026</p>
       <div class="publication-links-row">
         <a class="publication-link" href="https://mp.weixin.qq.com/s/TVHtSIk1zbwIY8gPBvfynw" target="_blank" rel="noopener">Page</a>
         <a class="publication-link" href="https://arxiv.org/abs/2407.00736" target="_blank" rel="noopener">Paper</a>
