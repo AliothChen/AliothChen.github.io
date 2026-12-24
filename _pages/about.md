@@ -78,7 +78,7 @@ His research interests include video generation, world models, and embodied agen
   </article>
 </div>
 
-<h2 class="publication-year-heading">具身智能</h2>
+<h2 class="publication-year-heading">Embodied AI</h2>
 
 <div class="publication-list">
   <article class="publication-item has-thumb">
