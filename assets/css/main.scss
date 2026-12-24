@@ -123,6 +123,7 @@ h1:before, .anchor:before {
 }
 
 .publication-item {
+    scroll-margin-top: 5rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.8rem;
@@ -176,6 +177,10 @@ h1:before, .anchor:before {
     color: #666;
     font-size: 0.9rem;
     line-height: 1.35;
+}
+
+.publication-venue-line strong {
+    color: #b42318;
 }
 
 .publication-links-row {
